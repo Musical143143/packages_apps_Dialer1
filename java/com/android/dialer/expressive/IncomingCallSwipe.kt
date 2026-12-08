@@ -116,6 +116,7 @@ internal fun IncomingCallHandle(enabled: Boolean) {
                 .9f to glow.copy(alpha = .008f),
                 1f to glow.copy(alpha = 0f), center = center, radius = radius))
         }
+        IncomingCallPulseRing(enabled && !feedbackVisible, colors.onSurface, 80.dp)
         Surface(Modifier.size(80.dp).graphicsLayer {
             translationY = swipe.offset
             scaleX = scale; scaleY = scale
@@ -133,5 +134,13 @@ internal fun IncomingCallHandle(enabled: Boolean) {
         }), Modifier.align(if (answering) Alignment.BottomCenter else Alignment.TopCenter)
             .padding(12.dp).graphicsLayer { alpha = progress }, textAlign = TextAlign.Center,
             style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
+        else if (enabled) {
+            // Idle hints: always show how to answer and decline, with bouncing arrows.
+            val hintPhase = incomingHintPhase()
+            IncomingCallSwipeHint(stringResource(R.string.expressive_drag_up_answer), answerUp = true,
+                phase = hintPhase, modifier = Modifier.align(Alignment.BottomCenter))
+            IncomingCallSwipeHint(stringResource(R.string.expressive_drag_down_decline), answerUp = false,
+                phase = hintPhase, modifier = Modifier.align(Alignment.TopCenter))
+        }
     }
 }

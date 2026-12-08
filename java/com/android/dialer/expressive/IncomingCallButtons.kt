@@ -96,24 +96,27 @@ private fun IncomingCallButton(
         spring(.8f, 500f), label = "incoming call button press")
     val iconSize = if (buttonSize < 80.dp) 30.dp else 34.dp
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Button(
-            onClick = onClick,
-            enabled = enabled,
-            modifier = Modifier.size(buttonSize).graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            },
-            shape = CircleShape,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = color,
-                contentColor = Color.White,
-                disabledContainerColor = color.copy(alpha = .45f),
-                disabledContentColor = Color.White.copy(alpha = .6f)),
-            contentPadding = PaddingValues(0.dp),
-            interactionSource = interaction
-        ) {
-            Symbol(symbol, description = label,
-                modifier = Modifier.size(iconSize).incomingCallShake(enabled && symbol == DialerSymbol.Phone))
+        Box(Modifier.size(buttonSize), contentAlignment = Alignment.Center) {
+            IncomingCallPulseRing(enabled, color, buttonSize)
+            Button(
+                onClick = onClick,
+                enabled = enabled,
+                modifier = Modifier.size(buttonSize).graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                },
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = color,
+                    contentColor = Color.White,
+                    disabledContainerColor = color.copy(alpha = .45f),
+                    disabledContentColor = Color.White.copy(alpha = .6f)),
+                contentPadding = PaddingValues(0.dp),
+                interactionSource = interaction
+            ) {
+                Symbol(symbol, description = label,
+                    modifier = Modifier.size(iconSize).incomingCallShake(enabled && symbol == DialerSymbol.Phone))
+            }
         }
         Text(label, Modifier.padding(top = 12.dp).clearAndSetSemantics {},
             style = if (buttonSize < 80.dp) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,

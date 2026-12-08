@@ -124,12 +124,25 @@ internal fun IncomingCallGoogleHandle(enabled: Boolean) {
                 cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2f)
             )
         }
+        val hintOn = enabled && !feedbackVisible
+        val hintPhase = incomingHintPhase()
         Row(Modifier.fillMaxSize().padding(horizontal = 28.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically) {
-            Text(leftLabel, color = MaterialTheme.colorScheme.onSurface)
-            Text(rightLabel, color = MaterialTheme.colorScheme.onSurface)
+            // Decline (left): arrow points left, then the label.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (hintOn) IncomingCallChevron(rotation = -90f, dx = -1f, dy = 0f, phase = hintPhase,
+                    color = MaterialTheme.colorScheme.onSurface)
+                Text(leftLabel, color = MaterialTheme.colorScheme.onSurface)
+            }
+            // Answer (right): the label, then an arrow pointing right.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(rightLabel, color = MaterialTheme.colorScheme.onSurface)
+                if (hintOn) IncomingCallChevron(rotation = 90f, dx = 1f, dy = 0f, phase = hintPhase,
+                    color = MaterialTheme.colorScheme.onSurface)
+            }
         }
+        IncomingCallPulseRing(hintOn, Color.White, 64.dp)
         Surface(Modifier.size(64.dp).graphicsLayer { translationX = swipe.offset },
             shape = CircleShape, color = Color.White, contentColor = accent,
             shadowElevation = 2.dp) {
