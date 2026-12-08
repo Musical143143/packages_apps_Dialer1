@@ -38,6 +38,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 
 /**
+ * Turns on the in-list blur that copies the list through graphics layers. It is off because those
+ * nested layers overflowed the render thread's stack (SIGSEGV in RenderNode::prepareTreeImpl) on
+ * the device. With it off, list cards keep the frosted tint, and the dialogs keep their window blur.
+ */
+internal const val FROSTED_LAYER_BLUR = false
+
+/**
  * Holds the recorded picture of the list behind frosted glass.
  *
  * [frostedBackdropSource] records the list into [layer] in a pass where glass surfaces skip their
@@ -63,7 +70,7 @@ internal fun rememberFrostedBackdrop(): FrostedBackdrop {
 
 /** Records the modified content for glass surfaces, then draws it normally. */
 internal fun Modifier.frostedBackdropSource(backdrop: FrostedBackdrop): Modifier =
-    this
+    if (!FROSTED_LAYER_BLUR) this else this
         .onGloballyPositioned { backdrop.originInRoot = it.positionInRoot() }
         .drawWithContent {
             backdrop.recording = true
@@ -84,7 +91,7 @@ internal fun Modifier.frostedBlur(
     shape: Shape,
     radius: Dp = 20.dp,
 ): Modifier = composed {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return@composed this
+    if (!FROSTED_LAYER_BLUR || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return@composed this
     val blurLayer = rememberGraphicsLayer()
     var originInRoot by remember { mutableStateOf(Offset.Zero) }
     this
