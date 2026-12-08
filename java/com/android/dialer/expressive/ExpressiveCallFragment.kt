@@ -467,11 +467,11 @@ open class ExpressiveCallFragment : Fragment(), InCallScreen, InCallButtonUi, Au
                             }
                         })
                 }
-                if (!answering && emojiReactions) EmojiReactionBar(
-                    Modifier.align(Alignment.BottomCenter).safeDrawingPadding()
-                        .padding(bottom = if (roundedControls) 168.dp else 104.dp))
-                if (!answering) Box(Modifier.align(Alignment.BottomCenter).safeDrawingPadding()
-                    .padding(horizontal = 24.dp).padding(top = 16.dp, bottom = if (roundedControls) 64.dp else 16.dp)) {
+                if (!answering) Column(Modifier.align(Alignment.BottomCenter).safeDrawingPadding()
+                    .padding(horizontal = 24.dp).padding(top = 16.dp, bottom = if (roundedControls) 64.dp else 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    // The emoji bar sits in the same column as the controls, directly above them.
+                    if (emojiReactions) EmojiReactionBar(Modifier.padding(bottom = 12.dp))
                     if (roundedControls) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.Top) {
                         if (!localVoicemailActive && primaryInfoState.showInCallButtonGrid())

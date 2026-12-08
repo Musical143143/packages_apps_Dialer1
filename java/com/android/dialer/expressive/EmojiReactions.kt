@@ -47,6 +47,9 @@ object EmojiReactionPreferences {
         preferences.getBoolean(KEY_ENABLED, false)
 }
 
+/** How long each emoji tone plays. 150 ms was too short to hear reliably. */
+private const val EMOJI_TONE_MS = 300
+
 /** One emoji button. Each emoji plays its own tone so the sound matches the emoji. */
 internal data class EmojiReaction(
     val emoji: String,
@@ -85,7 +88,11 @@ internal fun EmojiReactionBar(modifier: Modifier = Modifier) {
         EmojiReactions.forEach { reaction ->
             val label = stringResource(reaction.labelRes)
             FilledTonalButton(
-                onClick = { generator?.startTone(reaction.toneType, 150) },
+                onClick = {
+                    // Stop any tone still playing so a quick second tap is not dropped, then play this one.
+                    generator?.stopTone()
+                    generator?.startTone(reaction.toneType, EMOJI_TONE_MS)
+                },
                 modifier = Modifier.semantics { contentDescription = label },
             ) {
                 Text(reaction.emoji, fontSize = 22.sp, color = MaterialTheme.colorScheme.onSurface)
