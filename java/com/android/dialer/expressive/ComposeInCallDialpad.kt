@@ -166,9 +166,9 @@ private fun DtmfKey(fragment: DialpadFragment, digit: Char, modifier: Modifier, 
         else if (pressed) MaterialTheme.colorScheme.primary
         else if (roundedControls) {
             if (dark) Color.Black.copy(alpha = .34f)
-            else MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = .82f)
+            else frostedGlassContainerColor()
         }
-        else MaterialTheme.colorScheme.surfaceContainerHigh,
+        else frostedGlassContainerColor(),
         if (roundedControls) tween(100) else MaterialTheme.motionScheme.fastEffectsSpec(),
         label = "dtmf color")
     val foreground by animateColorAsState(if (roundedControls) {

@@ -191,8 +191,8 @@ fun DialerHome(
                     trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { onQuery("") }) {
                         Symbol(DialerSymbol.Close, stringResource(R.string.expressive_clear))
                     } }, singleLine = true, shape = CircleShape,
-                    colors = TextFieldDefaults.colors(focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    colors = TextFieldDefaults.colors(focusedContainerColor = frostedGlassContainerColor(),
+                        unfocusedContainerColor = frostedGlassContainerColor(),
                         focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent))
             }
             val pageEffects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
@@ -330,7 +330,7 @@ fun DialerHome(
                                 }) { index, group ->
                                     Surface(modifier = Modifier.animateItem(),
                                         shape = dialerGroupedShape(index == 0, index == contactNameGroups.lastIndex),
-                                        color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                                        color = frostedGlassContainerColor()) {
                                         Column(Modifier.fillMaxWidth()) {
                                             Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 4.dp),
                                                 verticalAlignment = Alignment.CenterVertically) {

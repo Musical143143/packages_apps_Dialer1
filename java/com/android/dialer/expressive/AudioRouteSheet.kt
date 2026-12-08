@@ -56,7 +56,7 @@ internal fun AudioRouteSheet(state: CallAudioState, onDismiss: () -> Unit, onSel
                     val isSelected = state.route == route
                     val container by animateColorAsState(
                         if (isSelected) MaterialTheme.colorScheme.primaryContainer
-                        else MaterialTheme.colorScheme.surfaceContainerLow,
+                        else frostedGlassContainerColor(),
                         MaterialTheme.motionScheme.fastEffectsSpec(), label = "audio bg"
                     )
                     val content by animateColorAsState(

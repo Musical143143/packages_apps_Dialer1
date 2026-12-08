@@ -139,7 +139,7 @@ private fun SpeedDialRow(
             first = key == SpeedDialStore.SPEED_DIAL_KEYS.first,
             last = key == SpeedDialStore.SPEED_DIAL_KEYS.last
         ),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        color = frostedGlassContainerColor(),
         contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         Row(
@@ -158,7 +158,7 @@ private fun SpeedDialRow(
                 modifier = Modifier.size(40.dp),
                 shape = CircleShape,
                 color = if (assigned) MaterialTheme.colorScheme.primaryContainer
-                    else MaterialTheme.colorScheme.surfaceContainerHigh,
+                    else frostedGlassContainerColor(),
                 contentColor = if (assigned) MaterialTheme.colorScheme.onPrimaryContainer
                     else MaterialTheme.colorScheme.onSurfaceVariant
             ) {
@@ -249,7 +249,7 @@ private fun SpeedDialAssignmentDialog(
                                 modifier = Modifier.fillMaxWidth(),
                                 onClick = { onAssign(SpeedDialEntry(person.name, person.number)) },
                                 shape = dialerGroupedShape(index == 0, index == matches.lastIndex),
-                                color = MaterialTheme.colorScheme.surfaceContainerLow
+                                color = frostedGlassContainerColor()
                             ) {
                                 Row(
                                     modifier = Modifier.padding(10.dp),

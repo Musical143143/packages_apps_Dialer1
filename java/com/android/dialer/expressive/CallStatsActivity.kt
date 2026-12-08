@@ -409,7 +409,7 @@ private fun MetricCards(details: List<CallStatsDetails>, selectedType: CallType)
                 Modifier.weight(1f).heightIn(min = 112.dp),
                 shape = RoundedCornerShape(24.dp),
                 color = if (selected) MaterialTheme.colorScheme.secondaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerHigh,
+                else frostedGlassContainerColor(),
                 contentColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer
                 else MaterialTheme.colorScheme.onSurface
             ) {
@@ -447,7 +447,7 @@ private fun ContactMetricCard(
         Modifier.fillMaxWidth().clickable { onContactSelected(item.details) }
             .semantics { role = Role.Button },
         shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainerLow
+        color = frostedGlassContainerColor()
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             ContactAvatar(item.name, Modifier.size(48.dp), number = item.number)

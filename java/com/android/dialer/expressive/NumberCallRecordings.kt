@@ -207,7 +207,7 @@ internal fun NumberCallRecordings(
                     Surface(
                         Modifier.padding(bottom = 12.dp),
                         shape = RoundedCornerShape(24.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh
+                        color = frostedGlassContainerColor()
                     ) {
                         val checked = autoRecording == true
                         Column(Modifier.fillMaxWidth().padding(16.dp)) {
@@ -265,7 +265,7 @@ internal fun NumberCallRecordings(
                             DateUtils.FORMAT_SHOW_YEAR or DateUtils.FORMAT_SHOW_TIME)
                     Surface(
                         shape = dialerGroupedShape(index == 0, index == recordings.lastIndex),
-                        color = MaterialTheme.colorScheme.surfaceContainerLow
+                        color = frostedGlassContainerColor()
                     ) {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(date, style = MaterialTheme.typography.titleSmall)

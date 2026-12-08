@@ -212,7 +212,7 @@ internal fun NumberActionsDialog(
                         onClick = item.onClick,
                         enabled = item.enabled,
                         shape = dialerGroupedShape(index == 0, index == secondaryActions.lastIndex),
-                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        color = frostedGlassContainerColor(),
                         contentColor = contentColor
                     ) {
                         Row(

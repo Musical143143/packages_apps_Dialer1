@@ -164,7 +164,7 @@ class ExpressiveAnswerFragment : ExpressiveCallFragment(), AnswerScreen {
                         modifier = Modifier.height(48.dp),
                         shape = CircleShape,
                         colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            containerColor = frostedGlassContainerColor(),
                             contentColor = MaterialTheme.colorScheme.onSurface
                         ),
                         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp)
@@ -185,7 +185,7 @@ class ExpressiveAnswerFragment : ExpressiveCallFragment(), AnswerScreen {
                         modifier = Modifier.height(48.dp),
                         shape = CircleShape,
                         colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            containerColor = frostedGlassContainerColor(),
                             contentColor = MaterialTheme.colorScheme.onSurface
                         ),
                         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp)
@@ -225,7 +225,7 @@ class ExpressiveAnswerFragment : ExpressiveCallFragment(), AnswerScreen {
                             onClick = { rejectWithResponse(response) },
                             enabled = canReply,
                             shape = dialerGroupedShape(index == 0, index == responses.lastIndex),
-                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                            color = frostedGlassContainerColor(),
                             contentColor = MaterialTheme.colorScheme.onSurface
                         ) {
                             Row(

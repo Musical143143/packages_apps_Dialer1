@@ -242,7 +242,7 @@ open class ExpressiveCallFragment : Fragment(), InCallScreen, InCallButtonUi, Au
                                             style = MaterialTheme.typography.labelLarge)
                                     } else primaryCallState.connectionLabel()?.takeIf { it.isNotBlank() }?.let {
                                         Surface(shape = CircleShape,
-                                            color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = .9f),
+                                            color = frostedGlassContainerColor(),
                                             contentColor = MaterialTheme.colorScheme.onSurface) {
                                             Text(it, Modifier.padding(horizontal = 14.dp, vertical = 8.dp), style = MaterialTheme.typography.labelMedium)
                                         }
@@ -453,7 +453,7 @@ open class ExpressiveCallFragment : Fragment(), InCallScreen, InCallButtonUi, Au
                                     } else {
                                         Surface(
                                             shape = RoundedCornerShape(32.dp),
-                                            color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = .92f),
+                                            color = frostedGlassContainerColor(),
                                             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .28f))
                                         ) {
                                             Box(Modifier.padding(horizontal = 12.dp, vertical = 14.dp)) { controlsContent() }

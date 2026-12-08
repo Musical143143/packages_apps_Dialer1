@@ -225,8 +225,8 @@ fun VoicemailScreen(onCallVoicemail: () -> Unit = {}, onSettings: () -> Unit, bo
             val isCurrentActive = activeId == message.id
             val cardShape = rememberAnimatedGroupedShape(index == 0, index == messages.lastIndex, isCurrentActive)
             val cardColor by animateColorAsState(
-                if (isCurrentActive) MaterialTheme.colorScheme.surfaceContainer
-                else MaterialTheme.colorScheme.surfaceContainerLow,
+                if (isCurrentActive) frostedGlassContainerColor()
+                else frostedGlassContainerColor(),
                 MaterialTheme.motionScheme.fastEffectsSpec(),
                 label = "voicemail card color"
             )

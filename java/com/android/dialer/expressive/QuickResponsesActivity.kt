@@ -176,7 +176,7 @@ private fun QuickResponsesScreen(onBack: () -> Unit) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(24.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        color = frostedGlassContainerColor(),
                     ) {
                         Text(
                             text = stringResource(R.string.expressive_custom_responses_empty),
@@ -225,7 +225,7 @@ private fun QuickResponseRow(response: String, shape: Shape, onDelete: () -> Uni
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        color = frostedGlassContainerColor(),
     ) {
         Row(
             modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),

@@ -152,7 +152,7 @@ internal fun HyperOsCallerAvatar(
         fallbackPhotoResId != 0 -> painterResource(fallbackPhotoResId)
         else -> null
     }
-    Surface(modifier, shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    Surface(modifier, shape = RoundedCornerShape(24.dp), color = frostedGlassContainerColor(),
         contentColor = MaterialTheme.colorScheme.onSurface) {
         if (painter != null) Image(painter, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         else Box(contentAlignment = androidx.compose.ui.Alignment.Center) {

@@ -174,7 +174,7 @@ internal fun <T> ExpressiveChoiceGroup(
             val endRadius by animateDpAsState(if (pressed) 12.dp else if (last || isSelected) 22.dp else 6.dp, spatial, label = "choice end")
             val container by animateColorAsState(
                 if (isSelected) MaterialTheme.colorScheme.secondaryContainer
-                else MaterialTheme.colorScheme.surfaceContainerHigh,
+                else frostedGlassContainerColor(),
                 MaterialTheme.motionScheme.fastEffectsSpec(), label = "choice bg"
             )
             val content by animateColorAsState(
@@ -252,7 +252,7 @@ fun ExpressiveTile(
     pressedRadius: Dp = 16.dp,
     shadowElevation: Dp = 0.dp,
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-    color: Color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+    color: Color = if (selected) MaterialTheme.colorScheme.primaryContainer else frostedGlassContainerColor(),
     contentColor: Color = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
     content: @Composable RowScope.() -> Unit
 ) {
@@ -322,9 +322,9 @@ fun FloatingDialerBar(
     val haptic = LocalHapticFeedback.current
     Surface(
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = frostedGlassContainerColor(),
         tonalElevation = 2.dp,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .35f)),
+        border = frostedGlassBorder(),
         modifier = modifier
             .widthIn(max = if (compact) 280.dp else 440.dp)
             .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec())

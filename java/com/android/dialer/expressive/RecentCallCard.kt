@@ -63,8 +63,8 @@ internal fun RecentCallCard(
     val density = LocalDensity.current
     val shape = rememberAnimatedGroupedShape(first, last, expanded)
     val cardColor by animateColorAsState(
-        if (expanded) MaterialTheme.colorScheme.surfaceContainer
-        else MaterialTheme.colorScheme.surfaceContainerLow,
+        if (expanded) frostedGlassContainerColor()
+        else frostedGlassContainerColor(),
         MaterialTheme.motionScheme.fastEffectsSpec(), label = "recent card color"
     )
     val expandRotation by animateFloatAsState(if (expanded) 180f else 0f,
@@ -312,7 +312,7 @@ internal fun NumberCallHistory(selected: RecentCall, calls: List<RecentCall>,
                     item(key = call.id) {
                         Surface(
                             shape = dialerGroupedShape(first, last),
-                            color = MaterialTheme.colorScheme.surfaceContainerLow
+                            color = frostedGlassContainerColor()
                         ) {
                             Box(Modifier.padding(horizontal = 16.dp)) {
                                 RecentCallDetail(call, showDate = false)

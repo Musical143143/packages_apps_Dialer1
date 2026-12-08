@@ -155,7 +155,7 @@ private fun PreferenceRow(
     Surface(modifier = Modifier.padding(bottom = if (last) 0.dp else 2.dp)
         .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()),
         shape = dialerGroupedShape(first, last),
-        color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        color = frostedGlassContainerColor()) {
         Column {
             Row(Modifier.fillMaxWidth().semantics {
                 if (checked != null) toggleableState = ToggleableState(checked)
