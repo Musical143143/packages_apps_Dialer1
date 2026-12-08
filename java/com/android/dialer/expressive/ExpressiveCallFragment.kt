@@ -192,6 +192,10 @@ open class ExpressiveCallFragment : Fragment(), InCallScreen, InCallButtonUi, Au
         val emojiReactions = rememberSharedPreference(setOf(EmojiReactionPreferences.KEY_ENABLED)) {
             EmojiReactionPreferences.isEnabled(it)
         }
+        val osThemeChosen = rememberSharedPreference(setOf(IncomingCallOsThemePreferences.KEY)) {
+            IncomingCallOsThemePreferences.read(it) != IncomingCallOsThemePreferences.NONE
+        }
+        val osThemed = answering && osThemeChosen
         LaunchedEffect(roundedControls) { view?.let { ViewCompat.requestApplyInsets(it) } }
         val fullScreenCaller = callerStyle == CALLER_STYLE_FULLSCREEN || hyperOs
         val callerSpamWarning = rememberCallerSpamWarning()
@@ -204,12 +208,12 @@ open class ExpressiveCallFragment : Fragment(), InCallScreen, InCallButtonUi, Au
         val fallbackPhotoResId = primaryInfoState.fallbackPhotoResId()
         val hyperOsForeground = if (hyperOs) rememberHyperOsForeground(photo, fallbackPhotoResId != 0)
             else MaterialTheme.colorScheme.onSurface
-        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainerLow,
+        Surface(Modifier.fillMaxSize(), color = if (osThemed) Color.Transparent else MaterialTheme.colorScheme.surfaceContainerLow,
             contentColor = if (hyperOs) hyperOsForeground
                 else MaterialTheme.colorScheme.onSurface) {
             Box(Modifier.fillMaxSize()) {
-                if (hyperOs) HyperOsCallerBackground(photo, Modifier.fillMaxSize(), fallbackPhotoResId)
-                else if (fullScreenCaller) CallerPortrait(photo, Modifier.fillMaxSize(), fallbackPhotoResId,
+                if (osThemed) Unit else if (hyperOs) HyperOsCallerBackground(photo, Modifier.fillMaxSize(), fallbackPhotoResId)
+                else if (!osThemed && fullScreenCaller) CallerPortrait(photo, Modifier.fillMaxSize(), fallbackPhotoResId,
                     if (callerSpamWarning && primaryInfoState.isSpam()) CarrierCallIdentity.SPAM_CONFIRMED
                     else if (callerSpamWarning)
                         primaryInfoState.carrierSpamStatus()

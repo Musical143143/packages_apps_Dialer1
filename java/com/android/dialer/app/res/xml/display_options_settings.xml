@@ -155,4 +155,14 @@
       android:defaultValue="false"
       app:iconSpaceReserved="false"/>
 
+  <ListPreference
+      android:key="incoming_call_os_theme"
+      android:title="@string/expressive_incoming_call_os_theme_title"
+      android:summary="@string/expressive_incoming_call_os_theme_summary"
+      android:dialogTitle="@string/expressive_incoming_call_os_theme_title"
+      android:entries="@array/incoming_call_os_theme_entries"
+      android:entryValues="@array/incoming_call_os_theme_values"
+      android:defaultValue="none"
+      app:iconSpaceReserved="false"/>
+
 </PreferenceScreen>

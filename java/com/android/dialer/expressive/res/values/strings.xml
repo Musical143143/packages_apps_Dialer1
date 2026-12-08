@@ -284,4 +284,19 @@
     <string name="emoji_reaction_laughing">Laughing</string>
     <string name="emoji_reaction_surprised">Surprised</string>
     <string name="emoji_reaction_celebrate">Celebrate</string>
+    <string name="expressive_incoming_call_os_theme_title">Incoming call background style</string>
+    <string name="expressive_incoming_call_os_theme_summary">Use an approximate HyperOS, OxygenOS or iOS style background on the incoming call screen</string>
+    <string name="expressive_incoming_call_os_theme_none">Default</string>
+    <string-array name="incoming_call_os_theme_entries">
+        <item>@string/expressive_incoming_call_os_theme_none</item>
+        <item>HyperOS 4</item>
+        <item>OxygenOS 17</item>
+        <item>iOS 27</item>
+    </string-array>
+    <string-array name="incoming_call_os_theme_values" translatable="false">
+        <item>none</item>
+        <item>hyperos4</item>
+        <item>oxygenos17</item>
+        <item>ios27</item>
+    </string-array>
 </resources>
