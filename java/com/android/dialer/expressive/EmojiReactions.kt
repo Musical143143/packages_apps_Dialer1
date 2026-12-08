@@ -21,8 +21,11 @@ import android.media.AudioManager
 import android.media.ToneGenerator
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -72,7 +75,13 @@ internal fun EmojiReactionBar(modifier: Modifier = Modifier) {
     DisposableEffect(generator) {
         onDispose { generator?.release() }
     }
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(28.dp),
+        color = frostedGlassContainerColor(),
+        border = frostedGlassBorder(),
+    ) {
+    Row(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         EmojiReactions.forEach { reaction ->
             val label = stringResource(reaction.labelRes)
             FilledTonalButton(
@@ -82,5 +91,6 @@ internal fun EmojiReactionBar(modifier: Modifier = Modifier) {
                 Text(reaction.emoji, fontSize = 22.sp, color = MaterialTheme.colorScheme.onSurface)
             }
         }
+    }
     }
 }

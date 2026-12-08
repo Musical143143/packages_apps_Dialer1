@@ -32,11 +32,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.preference.PreferenceManager
@@ -107,19 +106,24 @@ fun IncomingCallEdgeLightOverlay(
                     .fillMaxSize()
                     .drawWithContent {
                         drawContent()
-                        val cornerRadius = CornerRadius(28.dp.toPx())
-                        // Several strokes from wide and faint to narrow and strong give a soft glow.
-                        for (layer in 0 until 4) {
-                            val width = (6 + layer * 6).dp.toPx()
-                            val inset = width / 2f
-                            drawRoundRect(
-                                color = color.copy(alpha = pulse * (0.7f - layer * 0.15f)),
-                                topLeft = Offset(inset, inset),
-                                size = Size(size.width - width, size.height - width),
-                                cornerRadius = cornerRadius,
-                                style = Stroke(width = width),
-                            )
-                        }
+                        // Glow only on the left and right edges: a strong band that fades inward.
+                        val band = 36.dp.toPx()
+                        val strong = color.copy(alpha = pulse * 0.85f)
+                        val clear = color.copy(alpha = 0f)
+                        drawRect(
+                            brush = Brush.horizontalGradient(listOf(strong, clear), startX = 0f, endX = band),
+                            topLeft = Offset.Zero,
+                            size = Size(band, size.height),
+                        )
+                        drawRect(
+                            brush = Brush.horizontalGradient(
+                                listOf(clear, strong),
+                                startX = size.width - band,
+                                endX = size.width,
+                            ),
+                            topLeft = Offset(size.width - band, 0f),
+                            size = Size(band, size.height),
+                        )
                     },
             )
         }

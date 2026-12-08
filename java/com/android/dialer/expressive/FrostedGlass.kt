@@ -23,10 +23,11 @@ internal fun frostedGlassContainerColor(): Color {
     val scheme = MaterialTheme.colorScheme
     return if (scheme.surface.luminance() < 0.5f) {
         // Dark: a lighter tint at lower opacity reads as frosted rather than flat black.
-        scheme.surfaceContainerHigh.copy(alpha = 0.78f)
+        // Without the layer blur the list shows through unblurred, so the tint is nearly solid.
+        scheme.surfaceContainerHigh.copy(alpha = if (FROSTED_LAYER_BLUR) 0.78f else 0.95f)
     } else {
         // Light: a near-white tint at slightly higher opacity keeps text contrast high.
-        scheme.surfaceContainerHigh.copy(alpha = 0.86f)
+        scheme.surfaceContainerHigh.copy(alpha = if (FROSTED_LAYER_BLUR) 0.86f else 0.96f)
     }
 }
 
