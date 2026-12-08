@@ -47,6 +47,7 @@ class ExpressiveAnswerFragment : ExpressiveCallFragment(), AnswerScreen {
     private var showResponses by mutableStateOf(false)
     private var takingAction by mutableStateOf(false)
     private var answerScreenReady by mutableStateOf(false)
+    private var palmCalls: PalmCallController? = null
     private var incomingCallStyle by mutableStateOf(INCOMING_CALL_STYLE_DEFAULT)
     private lateinit var preferences: SharedPreferences
     private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
@@ -65,8 +66,20 @@ class ExpressiveAnswerFragment : ExpressiveCallFragment(), AnswerScreen {
         super.onViewCreated(view, savedInstanceState)
         answerScreenReady = true
         if (allowAnswerAndRelease()) answerDelegate.onAnswerAndReleaseButtonEnabled()
+        // Palm gestures only run while this call is ringing, and only if the toggle is on.
+        palmCalls = PalmCallController(requireContext()) { action ->
+            if (canTakeAction()) {
+                when (action) {
+                    PalmAction.ACCEPT -> answerCall()
+                    PalmAction.DECLINE -> rejectCall()
+                }
+            }
+        }
+        palmCalls?.start()
     }
     override fun onDestroyView() {
+        palmCalls?.stop()
+        palmCalls = null
         answerScreenReady = false
         showResponses = false
         responses = emptyList()
