@@ -134,7 +134,10 @@ private fun SpeedDialRow(
 ) {
     val assigned = entry != null
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().frostedGlassBlur(dialerGroupedShape(
+            first = key == SpeedDialStore.SPEED_DIAL_KEYS.first,
+            last = key == SpeedDialStore.SPEED_DIAL_KEYS.last
+        )),
         shape = dialerGroupedShape(
             first = key == SpeedDialStore.SPEED_DIAL_KEYS.first,
             last = key == SpeedDialStore.SPEED_DIAL_KEYS.last
@@ -155,7 +158,7 @@ private fun SpeedDialRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Surface(
-                modifier = Modifier.size(40.dp),
+                modifier = Modifier.size(40.dp).frostedGlassBlur(CircleShape),
                 shape = CircleShape,
                 color = if (assigned) MaterialTheme.colorScheme.primaryContainer
                     else frostedGlassContainerColor(),
@@ -223,7 +226,7 @@ private fun SpeedDialAssignmentDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.expressive_speed_dial_assign_title, key)) },
+        title = { FrostedDialogBlur { Text(stringResource(R.string.expressive_speed_dial_assign_title, key)) } },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(

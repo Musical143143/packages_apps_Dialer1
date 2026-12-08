@@ -261,7 +261,7 @@ private fun AddQuickResponseDialog(onDismiss: () -> Unit, onSave: (String) -> Bo
     var duplicate by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.expressive_add_custom_response_title)) },
+        title = { FrostedDialogBlur { Text(stringResource(R.string.expressive_add_custom_response_title)) } },
         text = {
             OutlinedTextField(
                 value = text,

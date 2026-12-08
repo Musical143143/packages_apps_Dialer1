@@ -124,6 +124,7 @@ fun DialerHome(
                 }
             }
         }
+        CompositionLocalProvider(LocalFrostedBackdrop provides backdrop) {
         Column(Modifier.frostedBackdropSource(backdrop).padding(contentInsets).consumeWindowInsets(padding).fillMaxSize().widthIn(max = 840.dp)) {
             val liveCalls by VoipCalls.calls.collectAsState()
             liveCalls.forEach { call ->
@@ -163,7 +164,7 @@ fun DialerHome(
                 exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()) +
                     shrinkVertically(MaterialTheme.motionScheme.fastSpatialSpec())
             ) {
-                TextField(query, onQuery, Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 4.dp).heightIn(min = 56.dp),
+                TextField(query, onQuery, Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 4.dp).heightIn(min = 56.dp).frostedGlassBlur(CircleShape),
                     textStyle = MaterialTheme.typography.bodyLarge,
                     placeholder = { Text(stringResource(R.string.expressive_search)) },
                     leadingIcon = { Symbol(DialerSymbol.Search) },
@@ -283,7 +284,7 @@ fun DialerHome(
                                     Row(Modifier.fillMaxWidth().animateItem().padding(vertical = 4.dp),
                                         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         row.forEach { contact ->
-                                            Surface(Modifier.weight(1f), shape = RoundedCornerShape(24.dp),
+                                            Surface(Modifier.weight(1f).frostedGlassBlur(RoundedCornerShape(24.dp)), shape = RoundedCornerShape(24.dp),
                                                 color = frostedGlassContainerColor(), border = frostedGlassBorder(),
                                                 contentColor = MaterialTheme.colorScheme.onSurface) {
                                                 Column(Modifier.fillMaxWidth().combinedClickable(
@@ -307,7 +308,7 @@ fun DialerHome(
                                 itemsIndexed(contactNameGroups, key = { index, group ->
                                     if (group.name.isNotBlank()) "contact_name:${group.name}" else "unnamed_contact:$index"
                                 }) { index, group ->
-                                    Surface(modifier = Modifier.animateItem(),
+                                    Surface(modifier = Modifier.animateItem().frostedGlassBlur(dialerGroupedShape(index == 0, index == contactNameGroups.lastIndex)),
                                         shape = dialerGroupedShape(index == 0, index == contactNameGroups.lastIndex),
                                         color = frostedGlassContainerColor()) {
                                         Column(Modifier.fillMaxWidth()) {
@@ -343,6 +344,7 @@ fun DialerHome(
                     }
                 }
             }
+        }
         }
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
             Row(Modifier.fillMaxWidth().imePadding().padding(horizontal = 12.dp, vertical = 12.dp)
@@ -404,13 +406,13 @@ fun DialerHome(
             onPhoto = { onPhoto(selected.number) }, onRemovePhoto = { onRemovePhoto(selected.number) },
             onRecordings = { showRecordings(selected.name.ifBlank { selected.number }, selected.number) },
             onDelete = { delete = selectedGroup; recent = null })
-        else AlertDialog(onDismissRequest = { recent = null }, title = { Text(selected.displayName()) },
+        else AlertDialog(onDismissRequest = { recent = null }, title = { FrostedDialogBlur { Text(selected.displayName()) } },
             text = { Text(selected.typeLabel()) }, confirmButton = {
                 TextButton(onClick = { delete = selectedGroup; recent = null }) { Text(stringResource(R.string.expressive_delete_history)) }
             }, dismissButton = { TextButton(onClick = { recent = null }) { Text(stringResource(R.string.expressive_cancel)) } })
     }
     delete?.let { selected -> AlertDialog(onDismissRequest = { delete = null },
-        title = { Text(stringResource(R.string.expressive_delete_call)) },
+        title = { FrostedDialogBlur { Text(stringResource(R.string.expressive_delete_call)) } },
         text = { Text(stringResource(R.string.expressive_delete_group_body)) },
         confirmButton = { TextButton(onClick = { onDelete(selected.calls) {}; delete = null }) { Text(stringResource(R.string.expressive_delete)) } },
         dismissButton = { TextButton(onClick = { delete = null }) { Text(stringResource(R.string.expressive_cancel)) } }) }
@@ -421,7 +423,7 @@ private fun ContactRow(
     contact: Person, onClick: () -> Unit, onCall: () -> Unit,
     shape: Shape = RoundedCornerShape(24.dp), modifier: Modifier = Modifier
 ) {
-    Surface(modifier = modifier, shape = shape, color = frostedGlassContainerColor(), border = frostedGlassBorder()) {
+    Surface(modifier = modifier.frostedGlassBlur(shape), shape = shape, color = frostedGlassContainerColor(), border = frostedGlassBorder()) {
         Row(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onClick).padding(14.dp),
             verticalAlignment = Alignment.CenterVertically) {
             ContactAvatar(contact.name, number = contact.number)

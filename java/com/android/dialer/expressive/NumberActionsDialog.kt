@@ -245,7 +245,7 @@ internal fun NumberActionsDialog(
     if (confirmBlock) {
         val block = blockState?.blocked != true
         AlertDialog(onDismissRequest = { if (!changingBlock) confirmBlock = false },
-            title = { Text(stringResource(if (block) R.string.expressive_block_number else R.string.expressive_unblock_number)) },
+            title = { FrostedDialogBlur { Text(stringResource(if (block) R.string.expressive_block_number else R.string.expressive_unblock_number)) } },
             text = { Text(stringResource(if (block) R.string.expressive_block_number_body else R.string.expressive_unblock_number_body, number)) },
             confirmButton = {
                 TextButton(enabled = !changingBlock, onClick = {

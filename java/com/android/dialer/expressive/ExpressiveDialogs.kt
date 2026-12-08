@@ -215,6 +215,7 @@ private data class SimAccount(val index: Int, val label: String, val number: Str
 @Composable
 private fun DialogContent(title: String, icon: DialerSymbol, content: @Composable ColumnScope.() -> Unit) {
     val maxHeight = (LocalConfiguration.current.screenHeightDp.dp - 64.dp).coerceAtLeast(120.dp)
+    FrostedDialogBlur {
     Surface(shape = MaterialTheme.shapes.extraLarge, color = frostedGlassContainerColor()) {
         Column(Modifier.fillMaxWidth().heightIn(max = maxHeight).verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -225,5 +226,6 @@ private fun DialogContent(title: String, icon: DialerSymbol, content: @Composabl
             Text(title, style = MaterialTheme.typography.headlineSmallEmphasized)
             content()
         }
+    }
     }
 }

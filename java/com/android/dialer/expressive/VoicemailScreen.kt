@@ -235,6 +235,7 @@ fun VoicemailScreen(onCallVoicemail: () -> Unit = {}, onSettings: () -> Unit, bo
                 ?: stringResource(R.string.expressive_unknown)
 
             Surface(
+                modifier = Modifier.frostedGlassBlur(cardShape),
                 shape = cardShape,
                 color = cardColor
             ) {

@@ -183,6 +183,8 @@ internal fun <T> ExpressiveChoiceGroup(
                 MaterialTheme.motionScheme.fastEffectsSpec(), label = "choice fg"
             )
             Surface(
+                modifier = Modifier.frostedGlassBlur(RoundedCornerShape(
+                    topStart = startRadius, bottomStart = startRadius, topEnd = endRadius, bottomEnd = endRadius)),
                 shape = RoundedCornerShape(
                     topStart = startRadius,
                     bottomStart = startRadius,
@@ -281,7 +283,7 @@ fun ExpressiveTile(
     val foreground by animateColorAsState(if (pressed && highlightOnPress) MaterialTheme.colorScheme.onPrimary else contentColor,
         MaterialTheme.motionScheme.fastEffectsSpec(), label = "tile content")
     val haptic = LocalHapticFeedback.current
-    Surface(modifier.graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled) 1f else .38f },
+    Surface(modifier.graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (enabled) 1f else .38f }.frostedGlassBlur(RoundedCornerShape(radius)),
         shape = RoundedCornerShape(radius), color = background, contentColor = foreground,
         shadowElevation = shadowElevation) {
         Row(Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 56.dp)

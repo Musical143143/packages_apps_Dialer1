@@ -55,7 +55,7 @@ internal fun DialerModalBottomSheet(
             containerColor = containerColor,
         ) {
             CompositionLocalProvider(LocalOverscrollFactory provides null) {
-                MaterialTheme(motionScheme = contentMotionScheme) { content() }
+                MaterialTheme(motionScheme = contentMotionScheme) { FrostedDialogBlur { content() } }
             }
         }
     }

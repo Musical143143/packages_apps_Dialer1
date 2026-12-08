@@ -114,7 +114,7 @@ internal fun RecentCallCard(
                     1 -> { swipe.settle(velocity = velocity); currentCall() }
                     else -> swipe.settle(velocity = velocity)
                 }
-            }.graphicsLayer { translationX = swipe.offset }, shape = shape, color = cardColor) {
+            }.graphicsLayer { translationX = swipe.offset }.frostedGlassBlur(shape), shape = shape, color = cardColor) {
             Column {
                 Row(Modifier.fillMaxWidth().semantics {
                     stateDescription = expandedLabel
@@ -311,6 +311,7 @@ internal fun NumberCallHistory(selected: RecentCall, calls: List<RecentCall>,
                     }
                     item(key = call.id) {
                         Surface(
+                            modifier = Modifier.frostedGlassBlur(dialerGroupedShape(first, last)),
                             shape = dialerGroupedShape(first, last),
                             color = frostedGlassContainerColor()
                         ) {

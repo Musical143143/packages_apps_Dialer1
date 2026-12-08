@@ -323,7 +323,7 @@ internal fun NumberCallRecordings(
         AlertDialog(onDismissRequest = { if (!deleting) pendingDelete = null },
             icon = { Symbol(DialerSymbol.Delete) },
             iconContentColor = MaterialTheme.colorScheme.error,
-            title = { Text(stringResource(R.string.expressive_delete_recording_title)) },
+            title = { FrostedDialogBlur { Text(stringResource(R.string.expressive_delete_recording_title)) } },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -362,7 +362,7 @@ internal fun NumberCallRecordings(
             })
     }
     if (confirmRecording) AlertDialog(onDismissRequest = { confirmRecording = false },
-        title = { Text(stringResource(R.string.recording_warning_title)) },
+        title = { FrostedDialogBlur { Text(stringResource(R.string.recording_warning_title)) } },
         text = { Text(stringResource(R.string.recording_warning_text)) },
         confirmButton = {
             TextButton(onClick = {

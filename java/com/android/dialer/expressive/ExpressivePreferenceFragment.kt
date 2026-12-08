@@ -244,7 +244,7 @@ private fun PreferenceDialog(pref: Preference, dismiss: () -> Unit, changed: () 
     var text by remember(pref) { mutableStateOf((pref as? EditTextPreference)?.text.orEmpty()) }
     var values by remember(pref) { mutableStateOf((pref as? MultiSelectListPreference)?.values.orEmpty().toSet()) }
     AlertDialog(onDismissRequest = dismiss,
-        title = { Text((pref as? DialogPreference)?.dialogTitle?.toString() ?: pref.title?.toString().orEmpty()) },
+        title = { FrostedDialogBlur { Text((pref as? DialogPreference)?.dialogTitle?.toString() ?: pref.title?.toString().orEmpty()) } },
         text = {
             when (pref) {
                 is ListPreference -> LazyColumn(
