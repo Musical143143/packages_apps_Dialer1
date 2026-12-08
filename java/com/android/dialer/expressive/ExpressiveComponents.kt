@@ -305,7 +305,7 @@ data class DialerNavItem(
 )
 
 @Composable
-fun FloatingDialerBar(
+internal fun FloatingDialerBar(
     selected: Int,
     labels: List<String>,
     onSelect: (Int) -> Unit,
