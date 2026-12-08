@@ -299,4 +299,6 @@
         <item>oxygenos17</item>
         <item>ios27</item>
     </string-array>
+    <string name="expressive_palm_gesture_title">Palm gestures for calls</string>
+    <string name="expressive_palm_gesture_summary">Open palm to answer, closed fist to decline. Camera detection is not active yet.</string>
 </resources>

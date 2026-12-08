@@ -165,4 +165,11 @@
       android:defaultValue="none"
       app:iconSpaceReserved="false"/>
 
+  <SwitchPreferenceCompat
+      android:key="palm_gesture_enabled"
+      android:title="@string/expressive_palm_gesture_title"
+      android:summary="@string/expressive_palm_gesture_summary"
+      android:defaultValue="false"
+      app:iconSpaceReserved="false"/>
+
 </PreferenceScreen>
