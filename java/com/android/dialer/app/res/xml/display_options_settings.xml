@@ -130,4 +130,29 @@
       android:defaultValue="default"
       app:iconSpaceReserved="false"/>
 
+  <SwitchPreferenceCompat
+      android:key="incoming_call_edge_light_enabled"
+      android:title="@string/expressive_incoming_call_edge_light_title"
+      android:summary="@string/expressive_incoming_call_edge_light_summary"
+      android:defaultValue="false"
+      app:iconSpaceReserved="false"/>
+
+  <ListPreference
+      android:key="incoming_call_edge_light_color"
+      android:title="@string/expressive_incoming_call_edge_light_color_title"
+      android:summary="@string/expressive_incoming_call_edge_light_color_summary"
+      android:dialogTitle="@string/expressive_incoming_call_edge_light_color_title"
+      android:entries="@array/edge_light_color_entries"
+      android:entryValues="@array/edge_light_color_values"
+      android:defaultValue="#2196F3"
+      android:dependency="incoming_call_edge_light_enabled"
+      app:iconSpaceReserved="false"/>
+
+  <SwitchPreferenceCompat
+      android:key="emoji_reactions_enabled"
+      android:title="@string/expressive_emoji_reactions_title"
+      android:summary="@string/expressive_emoji_reactions_summary"
+      android:defaultValue="false"
+      app:iconSpaceReserved="false"/>
+
 </PreferenceScreen>

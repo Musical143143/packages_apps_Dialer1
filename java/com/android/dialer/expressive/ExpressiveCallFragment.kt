@@ -189,6 +189,9 @@ open class ExpressiveCallFragment : Fragment(), InCallScreen, InCallButtonUi, Au
         val callerStyle = rememberCallerScreenStyle()
         val hyperOs = callerStyle == CALLER_STYLE_HYPEROS
         val roundedControls = rememberRoundedCallControls()
+        val emojiReactions = rememberSharedPreference(setOf(EmojiReactionPreferences.KEY_ENABLED)) {
+            EmojiReactionPreferences.isEnabled(it)
+        }
         LaunchedEffect(roundedControls) { view?.let { ViewCompat.requestApplyInsets(it) } }
         val fullScreenCaller = callerStyle == CALLER_STYLE_FULLSCREEN || hyperOs
         val callerSpamWarning = rememberCallerSpamWarning()
@@ -460,6 +463,9 @@ open class ExpressiveCallFragment : Fragment(), InCallScreen, InCallButtonUi, Au
                             }
                         })
                 }
+                if (!answering && emojiReactions) EmojiReactionBar(
+                    Modifier.align(Alignment.BottomCenter).safeDrawingPadding()
+                        .padding(bottom = if (roundedControls) 168.dp else 104.dp))
                 if (!answering) Box(Modifier.align(Alignment.BottomCenter).safeDrawingPadding()
                     .padding(horizontal = 24.dp).padding(top = 16.dp, bottom = if (roundedControls) 64.dp else 16.dp)) {
                     if (roundedControls) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),

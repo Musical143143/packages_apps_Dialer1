@@ -119,14 +119,20 @@ class ExpressiveAnswerFragment : ExpressiveCallFragment(), AnswerScreen {
     }
     @Composable
     override fun CallGestureContainer(content: @Composable () -> Unit) {
-        if (incomingCallStyle == INCOMING_CALL_STYLE_IOS) {
-            content()
-        } else if (incomingCallStyle == INCOMING_CALL_STYLE_GOOGLE) {
-            IncomingCallGoogleSwipe(enabled = canTakeAction(),
-                onAnswer = ::answerCall, onReject = ::rejectCall, content = content)
-        } else {
-            IncomingCallSwipe(enabled = canTakeAction(),
-                onAnswer = ::answerCall, onReject = ::rejectCall, content = content)
+        val edgeLight = rememberSharedPreference(
+            setOf(IncomingCallEdgeLightPreferences.KEY_ENABLED, IncomingCallEdgeLightPreferences.KEY_COLOR)) { prefs ->
+            IncomingCallEdgeLightPreferences.isEnabled(prefs) to IncomingCallEdgeLightPreferences.readColor(prefs)
+        }
+        IncomingCallEdgeLightOverlay(enabled = edgeLight.first && !takingAction, color = edgeLight.second) {
+            if (incomingCallStyle == INCOMING_CALL_STYLE_IOS) {
+                content()
+            } else if (incomingCallStyle == INCOMING_CALL_STYLE_GOOGLE) {
+                IncomingCallGoogleSwipe(enabled = canTakeAction(),
+                    onAnswer = ::answerCall, onReject = ::rejectCall, content = content)
+            } else {
+                IncomingCallSwipe(enabled = canTakeAction(),
+                    onAnswer = ::answerCall, onReject = ::rejectCall, content = content)
+            }
         }
     }
     @Composable

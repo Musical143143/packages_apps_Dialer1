@@ -248,4 +248,40 @@
     <string name="expressive_speed_dial_contacts_unavailable">Contacts are unavailable. Enter a number to save a shortcut.</string>
     <string name="expressive_speed_dial_use_number">Save number</string>
     <string name="expressive_speed_dial_unassigned_key">Shortcut %1$d is not set up yet. Set it up in Speed dial.</string>
+    <string name="expressive_incoming_call_edge_light_title">Incoming call edge lights</string>
+    <string name="expressive_incoming_call_edge_light_summary">Glow the screen edges in a chosen colour while a call rings</string>
+    <string name="expressive_incoming_call_edge_light_color_title">Edge light colour</string>
+    <string name="expressive_incoming_call_edge_light_color_summary">Colour of the glow shown while a call rings</string>
+    <string name="edge_light_color_blue">Blue</string>
+    <string name="edge_light_color_teal">Teal</string>
+    <string name="edge_light_color_green">Green</string>
+    <string name="edge_light_color_amber">Amber</string>
+    <string name="edge_light_color_red">Red</string>
+    <string name="edge_light_color_purple">Purple</string>
+    <string name="edge_light_color_pink">Pink</string>
+    <string-array name="edge_light_color_entries">
+        <item>@string/edge_light_color_blue</item>
+        <item>@string/edge_light_color_teal</item>
+        <item>@string/edge_light_color_green</item>
+        <item>@string/edge_light_color_amber</item>
+        <item>@string/edge_light_color_red</item>
+        <item>@string/edge_light_color_purple</item>
+        <item>@string/edge_light_color_pink</item>
+    </string-array>
+    <string-array name="edge_light_color_values" translatable="false">
+        <item>#2196F3</item>
+        <item>#009688</item>
+        <item>#4CAF50</item>
+        <item>#FFB300</item>
+        <item>#F44336</item>
+        <item>#9C27B0</item>
+        <item>#E91E63</item>
+    </string-array>
+    <string name="expressive_emoji_reactions_title">Emoji reactions during calls</string>
+    <string name="expressive_emoji_reactions_summary">Show emoji buttons during calls that each play a sound on this device</string>
+    <string name="emoji_reaction_thumbs_up">Thumbs up</string>
+    <string name="emoji_reaction_thumbs_down">Thumbs down</string>
+    <string name="emoji_reaction_laughing">Laughing</string>
+    <string name="emoji_reaction_surprised">Surprised</string>
+    <string name="emoji_reaction_celebrate">Celebrate</string>
 </resources>
