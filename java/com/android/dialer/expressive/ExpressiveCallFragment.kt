@@ -189,9 +189,6 @@ open class ExpressiveCallFragment : Fragment(), InCallScreen, InCallButtonUi, Au
         val callerStyle = rememberCallerScreenStyle()
         val hyperOs = callerStyle == CALLER_STYLE_HYPEROS
         val roundedControls = rememberRoundedCallControls()
-        val emojiReactions = rememberSharedPreference(setOf(EmojiReactionPreferences.KEY_ENABLED)) {
-            EmojiReactionPreferences.isEnabled(it)
-        }
         val osThemeChosen = rememberSharedPreference(setOf(IncomingCallOsThemePreferences.KEY)) {
             IncomingCallOsThemePreferences.read(it) != IncomingCallOsThemePreferences.NONE
         }
@@ -470,8 +467,6 @@ open class ExpressiveCallFragment : Fragment(), InCallScreen, InCallButtonUi, Au
                 if (!answering) Column(Modifier.align(Alignment.BottomCenter).safeDrawingPadding()
                     .padding(horizontal = 24.dp).padding(top = 16.dp, bottom = if (roundedControls) 64.dp else 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally) {
-                    // The emoji bar sits in the same column as the controls, directly above them.
-                    if (emojiReactions) EmojiReactionBar(Modifier.padding(bottom = 12.dp))
                     if (roundedControls) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.Top) {
                         if (!localVoicemailActive && primaryInfoState.showInCallButtonGrid())

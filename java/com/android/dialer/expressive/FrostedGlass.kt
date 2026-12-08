@@ -36,6 +36,7 @@ internal fun frostedGlassContainerColor(): Color {
 internal fun frostedGlassBorder(): BorderStroke {
     val scheme = MaterialTheme.colorScheme
     val isDark = scheme.surface.luminance() < 0.5f
-    val edge = if (isDark) Color.White.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.9f)
+    // A white edge disappears on the light background, so light mode uses a visible grey edge.
+    val edge = if (isDark) Color.White.copy(alpha = 0.18f) else scheme.outline.copy(alpha = 0.35f)
     return BorderStroke(1.dp, edge)
 }

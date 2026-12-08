@@ -148,13 +148,6 @@
       android:dependency="incoming_call_edge_light_enabled"
       app:iconSpaceReserved="false"/>
 
-  <SwitchPreferenceCompat
-      android:key="emoji_reactions_enabled"
-      android:title="@string/expressive_emoji_reactions_title"
-      android:summary="@string/expressive_emoji_reactions_summary"
-      android:defaultValue="false"
-      app:iconSpaceReserved="false"/>
-
   <ListPreference
       android:key="incoming_call_os_theme"
       android:title="@string/expressive_incoming_call_os_theme_title"
