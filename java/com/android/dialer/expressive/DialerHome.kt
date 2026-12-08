@@ -305,7 +305,7 @@ fun DialerHome(
                                         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         row.forEach { contact ->
                                             Surface(Modifier.weight(1f), shape = RoundedCornerShape(24.dp),
-                                                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                                                color = frostedGlassContainerColor(), border = frostedGlassBorder(),
                                                 contentColor = MaterialTheme.colorScheme.onSurface) {
                                                 Column(Modifier.fillMaxWidth().combinedClickable(
                                                     onClick = { person = contact }, onLongClick = { person = contact }).padding(16.dp),
@@ -417,7 +417,7 @@ private fun ContactRow(
     contact: Person, onClick: () -> Unit, onCall: () -> Unit,
     shape: Shape = RoundedCornerShape(24.dp), modifier: Modifier = Modifier
 ) {
-    Surface(modifier = modifier, shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+    Surface(modifier = modifier, shape = shape, color = frostedGlassContainerColor(), border = frostedGlassBorder()) {
         Row(Modifier.fillMaxWidth().combinedClickable(onClick = onClick, onLongClick = onClick).padding(14.dp),
             verticalAlignment = Alignment.CenterVertically) {
             ContactAvatar(contact.name, number = contact.number)

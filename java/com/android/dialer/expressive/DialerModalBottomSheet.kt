@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.MotionScheme
@@ -36,7 +35,7 @@ internal fun DialerModalBottomSheet(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     sheetState: SheetState = rememberModalBottomSheetState(),
-    containerColor: Color = BottomSheetDefaults.ContainerColor,
+    containerColor: Color = frostedGlassContainerColor(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val contentMotionScheme = MaterialTheme.motionScheme
