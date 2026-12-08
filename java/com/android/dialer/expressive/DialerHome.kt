@@ -38,7 +38,9 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -103,37 +105,14 @@ fun DialerHome(
     val recentContactMatches = remember(data.people, data.contactsAllowed, query, missedOnly) {
         if (query.isBlank() || missedOnly || !data.contactsAllowed) emptyList() else searchPeople(data.people, query)
     }
+    val backdrop = rememberFrostedBackdrop()
+    var barHeightPx by remember { mutableIntStateOf(0) }
     Scaffold(containerColor = MaterialTheme.colorScheme.surface,
-        contentWindowInsets = WindowInsets.safeDrawing,
-        bottomBar = {
-            Row(
-                Modifier.fillMaxWidth().navigationBarsPadding().imePadding()
-                    .padding(horizontal = 12.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                FloatingDialerBar(
-                    tab, labels, onTab, compactFloatingBar, hiddenNavItems,
-                    modifier = Modifier.weight(1f, fill = false)
-                )
-                ExpressiveTile(
-                    onClick = { onKeypad(true) },
-                    modifier = Modifier.size(60.dp),
-                    restingRadius = 20.dp,
-                    pressedRadius = 15.dp,
-                    shadowElevation = 4.dp,
-                    contentPadding = PaddingValues(0.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                    contentColor = MaterialTheme.colorScheme.onPrimary
-                ) {
-                    Symbol(DialerSymbol.Keypad, stringResource(R.string.expressive_keypad), Modifier.size(26.dp))
-                }
-            }
-        }) { padding ->
+        contentWindowInsets = WindowInsets.safeDrawing) { padding ->
         val direction = LocalLayoutDirection.current
         val contentInsets = PaddingValues(start = padding.calculateStartPadding(direction),
             top = padding.calculateTopPadding(), end = padding.calculateEndPadding(direction))
-        val bottomClearance = padding.calculateBottomPadding()
+        val bottomClearance = padding.calculateBottomPadding() + with(LocalDensity.current) { barHeightPx.toDp() }
         val keyboard = LocalSoftwareKeyboardController.current
         val keyboardScrollConnection = remember(hideKeyboardOnScroll, keyboard) {
             if (!hideKeyboardOnScroll) null else object : NestedScrollConnection {
@@ -145,7 +124,7 @@ fun DialerHome(
                 }
             }
         }
-        Column(Modifier.padding(contentInsets).consumeWindowInsets(padding).fillMaxSize().widthIn(max = 840.dp)) {
+        Column(Modifier.frostedBackdropSource(backdrop).padding(contentInsets).consumeWindowInsets(padding).fillMaxSize().widthIn(max = 840.dp)) {
             val liveCalls by VoipCalls.calls.collectAsState()
             liveCalls.forEach { call ->
                 FilledTonalButton(
@@ -362,6 +341,31 @@ fun DialerHome(
                             }
                         }
                     }
+                }
+            }
+        }
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+            Row(Modifier.fillMaxWidth().imePadding().padding(horizontal = 12.dp, vertical = 12.dp)
+                .onSizeChanged { barHeightPx = it.height },
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                FloatingDialerBar(
+                    tab, labels, onTab, compactFloatingBar, hiddenNavItems,
+                    modifier = Modifier.weight(1f, fill = false),
+                    backdrop = backdrop
+                )
+                ExpressiveTile(
+                    onClick = { onKeypad(true) },
+                    modifier = Modifier.size(60.dp),
+                    restingRadius = 20.dp,
+                    pressedRadius = 15.dp,
+                    shadowElevation = 4.dp,
+                    contentPadding = PaddingValues(0.dp),
+                    color = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ) {
+                    Symbol(DialerSymbol.Keypad, stringResource(R.string.expressive_keypad), Modifier.size(26.dp))
                 }
             }
         }

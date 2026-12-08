@@ -309,7 +309,8 @@ fun FloatingDialerBar(
     onSelect: (Int) -> Unit,
     compact: Boolean = false,
     hiddenItems: Set<String> = emptySet(),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    backdrop: FrostedBackdrop? = null
 ) {
     val items = listOf(
         DialerNavItem(0, "recents", labels.getOrElse(0) { "" }, DialerSymbol.History),
@@ -328,6 +329,7 @@ fun FloatingDialerBar(
         modifier = modifier
             .widthIn(max = if (compact) 280.dp else 440.dp)
             .animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec())
+            .let { if (backdrop != null) it.frostedBlur(backdrop, CircleShape) else it }
     ) {
         Row(Modifier.padding(5.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(2.dp),
             verticalAlignment = Alignment.CenterVertically) {
