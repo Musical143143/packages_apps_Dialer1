@@ -29,47 +29,76 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.sin
 
-/** Looping 0..1 phase shared by the idle hints on the incoming call screen. */
+/**
+ * Looping 0..1 phase for the idle hints. Read it inside draw or layer lambdas, not during
+ * composition, so only the drawing updates each frame.
+ */
 @Composable
-internal fun incomingHintPhase(): Float {
+internal fun incomingHintPhase(durationMillis: Int = 1600): State<Float> {
     val transition = rememberInfiniteTransition(label = "incoming call hint")
-    val phase by transition.animateFloat(
+    return transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1600, easing = LinearEasing),
+            animation = tween(durationMillis = durationMillis, easing = LinearEasing),
             repeatMode = RepeatMode.Restart
         ),
         label = "incoming call hint phase"
     )
-    return phase
 }
+
+/** Shifts a 0..1 phase by [offset] so two items can move out of step. */
+internal fun shiftedPhase(phase: Float, offset: Float): Float = (phase + offset) % 1f
 
 /** Goes 0 -> 1 -> 0 over one cycle, so a hint bounces gently instead of jumping. */
 internal fun hintBounce(phase: Float): Float = 1f - abs(2f * phase - 1f)
 
-/** A ring that expands and fades behind a call button. Invisible while [enabled] is false. */
+/** Smooth 0 -> 1 -> 0 over one cycle, for a slow breathing motion. */
+internal fun hintBreathe(phase: Float): Float = (1f - cos(2f * PI.toFloat() * phase)) / 2f
+
+/** Smooth -1 -> 1 -> -1 over one cycle, for a side-to-side nudge. */
+internal fun hintSway(phase: Float): Float = sin(2f * PI.toFloat() * phase)
+
+/** A ring that expands and fades behind a call control. Invisible while [enabled] is false. */
 @Composable
-internal fun IncomingCallPulseRing(enabled: Boolean, color: Color, size: Dp, modifier: Modifier = Modifier) {
+internal fun IncomingCallPulseRing(
+    enabled: Boolean,
+    color: Color,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    phaseOffset: Float = 0f
+) {
     val phase = incomingHintPhase()
     Canvas(modifier.size(size).graphicsLayer {
-        val scale = 1f + phase * 0.6f
+        val p = shiftedPhase(phase.value, phaseOffset)
+        val scale = 1f + p * 0.6f
         scaleX = scale
         scaleY = scale
-        alpha = if (enabled) (1f - phase) * 0.45f else 0f
+        alpha = if (enabled) (1f - p) * 0.45f else 0f
     }) {
         drawCircle(color = color, style = Stroke(width = 3.dp.toPx()))
     }
@@ -84,12 +113,12 @@ internal fun IncomingCallChevron(
     rotation: Float,
     dx: Float,
     dy: Float,
-    phase: Float,
+    phase: State<Float>,
     color: Color,
     modifier: Modifier = Modifier
 ) {
-    val bounce = hintBounce(phase)
     Canvas(modifier.size(14.dp).graphicsLayer {
+        val bounce = hintBounce(phase.value)
         rotationZ = rotation
         val travel = 4.dp.toPx() * bounce
         translationX = dx * travel
@@ -115,7 +144,7 @@ internal fun IncomingCallChevron(
 internal fun IncomingCallSwipeHint(
     text: String,
     answerUp: Boolean,
-    phase: Float,
+    phase: State<Float>,
     modifier: Modifier = Modifier
 ) {
     val color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -127,5 +156,25 @@ internal fun IncomingCallSwipeHint(
             Text(text, style = MaterialTheme.typography.labelLarge, color = color, textAlign = TextAlign.Center)
             IncomingCallChevron(rotation = 180f, dx = 0f, dy = 1f, phase = phase, color = color)
         }
+    }
+}
+
+/** A light band that sweeps across a pill-shaped track, clipped to the pill. */
+internal fun DrawScope.drawPillShimmer(progress: Float) {
+    val path = Path().apply {
+        addRoundRect(RoundRect(Rect(0f, 0f, size.width, size.height), CornerRadius(size.height / 2f)))
+    }
+    clipPath(path) {
+        val bandWidth = size.width * 0.35f
+        val x = -bandWidth + (size.width + bandWidth) * progress
+        drawRect(
+            brush = Brush.horizontalGradient(
+                colors = listOf(Color.Transparent, Color.White.copy(alpha = .18f), Color.Transparent),
+                startX = x,
+                endX = x + bandWidth
+            ),
+            topLeft = Offset(x, 0f),
+            size = Size(bandWidth, size.height)
+        )
     }
 }

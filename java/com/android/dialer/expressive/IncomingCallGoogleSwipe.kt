@@ -85,7 +85,9 @@ internal fun IncomingCallGoogleHandle(enabled: Boolean) {
     val progress = (abs(swipe.offset) / threshold).coerceIn(0f, 1f)
     val draggingLeft = swipe.offset < 0f
     val draggingRight = swipe.offset > 0f
+    val hintPhase = incomingHintPhase()
     val feedbackVisible = enabled && (swipe.dragging || progress > .001f)
+    val hintOn = enabled && !feedbackVisible
     val accent = when {
         draggingLeft -> GoogleSwipeRed
         draggingRight -> GoogleSwipeGreen
@@ -109,6 +111,7 @@ internal fun IncomingCallGoogleHandle(enabled: Boolean) {
         contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             drawRoundRect(trackBrush, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2f))
+            if (hintOn) drawPillShimmer(hintPhase.value)
             if (feedbackVisible) {
                 drawRoundRect(
                     Brush.horizontalGradient(listOf(accent.copy(alpha = .08f), accent.copy(alpha = .38f))),
@@ -124,8 +127,6 @@ internal fun IncomingCallGoogleHandle(enabled: Boolean) {
                 cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2f)
             )
         }
-        val hintOn = enabled && !feedbackVisible
-        val hintPhase = incomingHintPhase()
         Row(Modifier.fillMaxSize().padding(horizontal = 28.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically) {
@@ -142,8 +143,11 @@ internal fun IncomingCallGoogleHandle(enabled: Boolean) {
                     color = MaterialTheme.colorScheme.onSurface)
             }
         }
-        IncomingCallPulseRing(hintOn, Color.White, 64.dp)
-        Surface(Modifier.size(64.dp).graphicsLayer { translationX = swipe.offset },
+        Surface(Modifier.size(64.dp).graphicsLayer {
+            // While idle the knob sways a little, as if waiting to be pulled either way.
+            val sway = if (hintOn) 2.5f.dp.toPx() * hintSway(hintPhase.value) else 0f
+            translationX = swipe.offset + sway
+        },
             shape = CircleShape, color = Color.White, contentColor = accent,
             shadowElevation = 2.dp) {
             Box(contentAlignment = Alignment.Center) {

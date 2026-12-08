@@ -95,9 +95,19 @@ private fun IncomingCallButton(
     val scale by animateFloatAsState(if (enabled && pressed) .92f else 1f,
         spring(.8f, 500f), label = "incoming call button press")
     val iconSize = if (buttonSize < 80.dp) 30.dp else 34.dp
+    // Each control bobs slightly out of step with the others, so the eye reads them one by one.
+    val hintPhase = incomingHintPhase()
+    val hintOffset = when (symbol) {
+        DialerSymbol.EndCall -> 0f
+        DialerSymbol.Phone -> .5f
+        else -> .25f
+    }
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(buttonSize), contentAlignment = Alignment.Center) {
-            IncomingCallPulseRing(enabled, color, buttonSize)
+        Box(Modifier.size(buttonSize).graphicsLayer {
+            val bob = if (enabled) hintBounce(shiftedPhase(hintPhase.value, hintOffset)) else 0f
+            translationY = -4.dp.toPx() * bob
+        }, contentAlignment = Alignment.Center) {
+            IncomingCallPulseRing(enabled, color, buttonSize, phaseOffset = hintOffset)
             Button(
                 onClick = onClick,
                 enabled = enabled,

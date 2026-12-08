@@ -90,6 +90,8 @@ internal fun IncomingCallHandle(enabled: Boolean) {
     val feedbackVisible = enabled && (swipe.dragging || progress > .001f)
     val answering = swipe.offset < 0
     val colors = MaterialTheme.colorScheme
+    val hintPhase = incomingHintPhase()
+    val breathPhase = incomingHintPhase(durationMillis = 2000)
     val scale by animateFloatAsState(if (direction != 0) 1.06f else 1f,
         MaterialTheme.motionScheme.fastSpatialSpec(), label = "incoming handle scale")
     val background by animateColorAsState(when {
@@ -119,7 +121,9 @@ internal fun IncomingCallHandle(enabled: Boolean) {
         IncomingCallPulseRing(enabled && !feedbackVisible, colors.onSurface, 80.dp)
         Surface(Modifier.size(80.dp).graphicsLayer {
             translationY = swipe.offset
-            scaleX = scale; scaleY = scale
+            // Slow breathing while idle; it stops as soon as a swipe starts.
+            val breath = if (feedbackVisible) 1f else 1f + 0.04f * hintBreathe(breathPhase.value)
+            scaleX = scale * breath; scaleY = scale * breath
         }, shape = CircleShape, color = background, contentColor = foreground) {
             Box(contentAlignment = Alignment.Center) {
                 Symbol(if (feedbackVisible && !answering) DialerSymbol.EndCall else DialerSymbol.Phone,
@@ -136,7 +140,6 @@ internal fun IncomingCallHandle(enabled: Boolean) {
             style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
         else if (enabled) {
             // Idle hints: always show how to answer and decline, with bouncing arrows.
-            val hintPhase = incomingHintPhase()
             IncomingCallSwipeHint(stringResource(R.string.expressive_drag_up_answer), answerUp = true,
                 phase = hintPhase, modifier = Modifier.align(Alignment.BottomCenter))
             IncomingCallSwipeHint(stringResource(R.string.expressive_drag_down_decline), answerUp = false,
